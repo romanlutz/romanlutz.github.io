@@ -108,3 +108,51 @@
       label: United States
     - name: VAT
       label: Vatican City
+- id: canada-map
+  title: Across Canada
+  mapConfiguration:
+    scope: canada
+    places:
+    - name: CA-BC
+      label: British Columbia
+    - name: CA-ON
+      label: Ontario
+    - name: CA-QC
+      label: Quebec
+- id: germany-map
+  title: Across Germany
+  mapConfiguration:
+    scope: germany
+    places:
+    - name: DE-BY
+      label: Bavaria
+    - name: DE-BW
+      label: Baden-Württemberg
+    - name: DE-HE
+      label: Hesse
+    - name: DE-NW
+      label: North Rhine-Westphalia
+    - name: DE-NI
+      label: Lower Saxony
+    - name: DE-HH
+      label: Hamburg
+    - name: DE-BE
+      label: Berlin
+- id: india-map
+  title: Across India
+  mapConfiguration:
+    scope: india
+    places:
+    - name: IN-KA
+      label: Karnataka
+    - name: IN-RJ
+      label: Rajasthan
+- id: mexico-map
+  title: Across Mexico
+  mapConfiguration:
+    scope: mexico
+    places:
+    - name: MX-BCN
+      label: Baja California
+    - name: MX-ROO
+      label: Quintana Roo

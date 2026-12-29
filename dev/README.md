@@ -95,40 +95,29 @@ manually maintained and are not overwritten by an API.
 Run the cache and metadata regression tests from the repository root with
 `uv run --no-project --with-requirements dev\requirements.txt python -m unittest discover -s dev\tests -p "test_stats.py"`.
 
-## Travel maps and closing section
+## Travel globe and closing section
 
-The maps fill all listed places with green-tinted flags, without distinguishing
-visits from passing through. Other places remain gray. Hovering, focusing, or tapping a place restores
-its flag's full color and reveals its name in a stable detail strip below the
-map. Mouse hover clears on leaving the region; keyboard focus and touch
-selection remain usable independently. All listed places use the same
-"Visited or passed through" label. Keyboard users can focus a region and
-press Enter or Space; Escape clears the selection.
+The globe shows the country, state, and province visits from `_data/maps.yml` in
+green; visits and passing through are not distinguished. State and province
+views are available for the US, Canada, Germany, India, and Mexico. Unmarked
+places are not necessarily unvisited.
+Drag to rotate, use the view buttons to explore subdivisions, and select a
+country or state on the globe or in the keyboard-accessible place selector.
+The alphabetical visit lists remain available without JavaScript.
 
-Each island gets its own flag pattern, but each country or state has only one
-keyboard stop. The shared SVG color matrix preserves flag detail and opacity
-while mapping luminance to the site's green palette.
-Flag loading failures are logged without losing the selected place's name.
-Atlas and rendering failures are logged and show an explanatory message with a
-keyboard-accessible "Retry map" button. A retry clears the previous error and
-reloads only that map; loading state is exposed through `aria-busy`.
-One alphabetical place list is built from `_data/maps.yml` beneath each map.
-Each place needs only its code (`name`) and readable `label`; there is no
-separate visit status for countries or US states. The native disclosure
-works without JavaScript or atlas data and opens automatically if a map fails.
-Without JavaScript, the unused map panels stay hidden rather than leaving gaps.
-
-`maps.js` is deferred. An `IntersectionObserver` starts each map within 300px of
-the viewport, then downloads D3, TopoJSON, and that map's atlas. Both maps share
-library promises, including concurrent loads; retries reload only a failed
-library. Browsers without `IntersectionObserver` initialize after HTML parsing.
-Place lists do not depend on these scripts or network requests.
+`maps.js` loads the locally hosted D3 renderer and atlas when the globe approaches
+the viewport. A failed load offers a retry and leaves the lists available.
+`theme/globe/atlas.json` contains Natural Earth 1:50m country, US, Canadian, and
+Indian boundaries and 1:10m German and Mexican boundaries, rounded to four
+decimal places.
+Natural Earth data is public domain: https://www.naturalearthdata.com/about/terms-of-use/.
+D3's license is included in `theme/globe/D3-LICENSE.txt`.
 
 The closing section keeps the Git illustration and its source credit as a
 personal aside, followed by LinkedIn, GitHub, and back-to-top links.
 
 From the repository root, run `node --test dev\tests\maps.test.cjs` when changing
-map rendering, interaction, or flag selection.
+globe data or rendering.
 
 ## Timeline publication galleries
 

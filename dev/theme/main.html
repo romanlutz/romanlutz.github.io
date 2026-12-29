@@ -41,7 +41,6 @@
 	<!-- Custom styles -->
 	<link rel="stylesheet" href="{{ "styles.css"|url }}">
 
-	<script>window.MAPS_FLAG_BASE = "{{ 'images/flags/'|url }}";</script>
 	<script src="{{ "maps.js"|url }}" defer></script>
 	<script src="{{ "hexagons.js"|url }}" defer></script>
 	<script src="{{ "navigation.js"|url }}" defer></script>
@@ -205,28 +204,51 @@
 	
 	<div id="places" class="section-content topspace">
 			<h2 class="entry-title">Places along the way</h2>
-			<p class="places-intro">Places I have visited or passed through. Hover, focus, or tap a flag to see it in full color.</p>
+			<p class="places-intro">A little atlas of places I have visited or passed through. Spin the globe and explore along the way.</p>
 			<div class="map-legend" aria-label="Map legend">
 				<span><i class="map-legend__visited" aria-hidden="true"></i>Visited or passed through</span>
-				<span><i aria-hidden="true"></i>Not visited</span>
+				<span><i aria-hidden="true"></i>Not marked</span>
 			</div>
-			<noscript><p>Interactive maps need JavaScript. You can still open the place lists below.</p></noscript>
+			<noscript><p>The interactive globe needs JavaScript. You can still open the place lists below.</p></noscript>
+
+			<div class="globe-card" id="travel-globe" data-globe-library="{{ 'globe/d3.v7.min.js'|url }}" data-globe-atlas="{{ 'globe/atlas.json'|url }}" data-globe-places='{{ page.meta.maps|tojson }}' hidden>
+				<div class="globe-card__header">
+					<div><span class="globe-eyebrow">A PERSONAL ATLAS</span><h3>Places along the way<span class="globe-dot">.</span></h3></div>
+					<span class="globe-card__coordinates">ONE WORLD / MANY STORIES</span>
+				</div>
+				<div class="globe-layout">
+					<div class="globe-stage">
+						<div class="globe-orbit globe-orbit--one" aria-hidden="true"></div>
+						<div class="globe-orbit globe-orbit--two" aria-hidden="true"></div>
+						<div class="globe-canvas" id="globe-canvas" aria-label="Interactive travel globe"></div>
+						<p class="globe-hint">DRAG TO ROTATE <span aria-hidden="true">↗</span></p>
+					</div>
+					<div class="globe-panel">
+						<span class="globe-eyebrow">EXPLORE THE MAP</span>
+						<h4>Where to?</h4>
+						<p>Choose a view, then select a place to get a closer look.</p>
+						<div class="globe-views" role="group" aria-label="Globe view">
+							<button type="button" data-globe-view="world" aria-pressed="true">World</button>
+							<button type="button" data-globe-view="USA" aria-pressed="false">USA</button>
+							<button type="button" data-globe-view="CAN" aria-pressed="false">Canada</button>
+							<button type="button" data-globe-view="DEU" aria-pressed="false">Germany</button>
+							<button type="button" data-globe-view="IND" aria-pressed="false">India</button>
+							<button type="button" data-globe-view="MEX" aria-pressed="false">Mexico</button>
+						</div>
+						<label for="globe-place">Find a place</label>
+						<select id="globe-place"></select>
+						<div class="globe-detail" id="globe-detail" role="status" aria-live="polite"></div>
+						<p class="globe-note">Unmarked places aren't necessarily unvisited.</p>
+					</div>
+				</div>
+			</div>
 
 			{% for map_entry in page.meta.maps %}
 			<article id="{{ map_entry.id }}" class="map-article">
-				<h3>{{ map_entry.title }}</h3>
 				<div class="entry-content">
-					{% for content_paragraph in map_entry.content %}
-					<p>{{ content_paragraph }}</p>
-					{% endfor %}
 					{% if map_entry.mapConfiguration %}
-					<div id="{{ map_entry.mapConfiguration.scope }}_map" class="map-container" data-map-config='{{ {
-						"scope": map_entry.mapConfiguration.scope,
-						"places": map_entry.mapConfiguration.places
-					}|tojson }}' hidden></div>
-					<div id="{{ map_entry.mapConfiguration.scope }}_map_detail" class="map-detail" role="status" aria-live="polite" aria-atomic="true" hidden>Hover, focus, or tap a flag to see it in full color.</div>
 					<details id="{{ map_entry.mapConfiguration.scope }}_map_places" class="map-places">
-						<summary>Places ({{ map_entry.mapConfiguration.places|length }})</summary>
+						<summary>{{ map_entry.title }} &middot; {{ map_entry.mapConfiguration.places|length }} places</summary>
 						<ul class="map-place-list">
 							{% for place in map_entry.mapConfiguration.places|sort(attribute="label") %}
 							<li data-place-code="{{ place.name|e }}">{{ place.label|e }}</li>

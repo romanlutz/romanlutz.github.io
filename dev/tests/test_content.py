@@ -199,12 +199,11 @@ class ContentTests(unittest.TestCase):
             for place in expected:
                 self.assertEqual(set(place), {"name", "label"})
                 self.assertIn(f'>{escape(place["label"])}</li>', section)
-            self.assertIn(f'<summary>Places ({len(expected)})</summary>', section)
+            self.assertIn(f'<summary>{entry["title"]} &middot; {len(expected)} places</summary>', section)
         self.assertIn('data-place-code="ISL">Iceland</li>', html)
         self.assertNotRegex(html, r"(?i)stopover|airport|data-visited")
         self.assertIn("<noscript>", html)
-        self.assertRegex(html, r'class="map-container"[^>]+ hidden>')
-        self.assertRegex(html, r'class="map-detail"[^>]+ hidden>')
+        self.assertRegex(html, r'id="travel-globe"[^>]+ hidden>')
 
 
 if __name__ == "__main__":
